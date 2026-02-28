@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scanner_close">Close</string>
+    <string name="scanner_flash">Flash</string>
+    <string name="error_barcode_not_all_digits">The barcode reading is not a valid device number. Please make sure you are scanning a device barcode.</string>
+    <string name="error_invalid_swo">The barcode reading is not a valid ticket number. Please make sure you are scanning a ticket barcode.</string>
+    <string name="error_empty_qr">QR code is empty. Please scan again.</string>
+    <string name="error_invalid_qr_format">The barcode reading was invalid. Please scan again.</string>
+    <string name="scanner_developed_by_am8_team">"Barcode Scanner developed by AM8 team"</string>
+</resources>
