@@ -75,7 +75,8 @@ fun BarcodeScannerScreen(
     enableSound: Boolean,
     enableHaptic: Boolean,
     onResult: (rawValue: String, format: Int) -> Unit,
-    onCancel: () -> Unit
+    onCancel: () -> Unit,
+    onError: (message: String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val hapticFeedback = LocalHapticFeedback.current
@@ -234,6 +235,7 @@ fun BarcodeScannerScreen(
                 ?: currentZoomLevel
         } catch (e: Exception) {
             Log.e("BarcodeScannerScreen", "Use case binding failed", e)
+            onError(e.message ?: "Camera binding failed")
         }
     }
 
@@ -325,6 +327,7 @@ fun BarcodeScannerScreen(
                             )
                         } catch (exc: Exception) {
                             Log.e("BarcodeScannerScreen", "Use case binding failed", exc)
+                            onError(exc.message ?: "Camera binding failed")
                         }
                     }, mainExecutor)
 

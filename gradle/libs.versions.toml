@@ -29,6 +29,7 @@ androidx-compose-material-icons-extended = { group = "androidx.compose.material"
 # CameraX
 androidx-camera-core = { group = "androidx.camera", name = "camera-core", version.ref = "camerax" }
 androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "camerax" }
+androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "camerax" }
 androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camerax" }
 
 #Testing
@@ -43,5 +44,5 @@ android-library = { id = "com.android.library", version = "8.13.0" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 
 [bundles]
-camerax = ["androidx-camera-core", "androidx-camera-lifecycle", "androidx-camera-view"]
+camerax = ["androidx-camera-core", "androidx-camera-lifecycle", "androidx-camera-camera2","androidx-camera-view"]
 

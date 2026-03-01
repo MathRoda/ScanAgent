@@ -17,6 +17,7 @@ class BarcodeScannerContract : ActivityResultContract<BarcodeScannerInput, Barco
 
         const val EXTRA_ENABLE_HAPTIC = "com.abellgroup.custom_barcode_scanner.ENABLE_HAPTIC"
         const val EXTRA_RESULT = "com.abellgroup.custom_barcode_scanner.RESULT"
+        const val RESULT_ERROR = 2
     }
 
     override fun createIntent(context: Context, input: BarcodeScannerInput): Intent {
@@ -38,6 +39,13 @@ class BarcodeScannerContract : ActivityResultContract<BarcodeScannerInput, Barco
             }
             Activity.RESULT_CANCELED -> {
                 BarcodeScannerResult.Cancelled
+            }
+            RESULT_ERROR -> {
+                intent?.parcelable<BarcodeScannerResult.Error>(EXTRA_RESULT)
+                    ?: BarcodeScannerResult.Error(
+                        message = "Unknown error",
+                        errorType = BarcodeScannerResult.Error.ErrorType.UNKNOWN
+                    )
             }
             else -> {
                 BarcodeScannerResult.Error(

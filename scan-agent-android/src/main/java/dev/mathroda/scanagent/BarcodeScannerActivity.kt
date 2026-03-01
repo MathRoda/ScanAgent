@@ -1,9 +1,12 @@
 package dev.mathroda.scanagent
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.content.ContextCompat
 import dev.mathroda.scanagent.models.BarcodeScanType
 import dev.mathroda.scanagent.models.BarcodeScannerResult
 import dev.mathroda.scanagent.ui.BarcodeScannerScreen
@@ -34,6 +37,16 @@ class BarcodeScannerActivity : ComponentActivity() {
             true
         )
 
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            handleError(
+                message = "Camera permission not granted",
+                errorType = BarcodeScannerResult.Error.ErrorType.PERMISSION_DENIED
+            )
+            return
+        }
+
         setContent {
             BarcodeScannerTheme {
                 BarcodeScannerScreen(
@@ -41,7 +54,10 @@ class BarcodeScannerActivity : ComponentActivity() {
                     enableSound = enableSound,
                     enableHaptic = enableHaptic,
                     onResult = ::handleScanResult,
-                    onCancel = ::handleCancel
+                    onCancel = ::handleCancel,
+                    onError = { msg ->
+                        handleError(msg, BarcodeScannerResult.Error.ErrorType.CAMERA_ERROR)
+                    }
                 )
             }
         }
@@ -73,6 +89,18 @@ class BarcodeScannerActivity : ComponentActivity() {
 
     private fun handleCancel() {
         setResult(RESULT_CANCELED)
+        finish()
+    }
+
+    private fun handleError(message: String, errorType: BarcodeScannerResult.Error.ErrorType) {
+        val error = BarcodeScannerResult.Error(
+            message = message,
+            errorType = errorType
+        )
+        val resultIntent = Intent().apply {
+            putExtra(BarcodeScannerContract.EXTRA_RESULT, error)
+        }
+        setResult(BarcodeScannerContract.RESULT_ERROR, resultIntent)
         finish()
     }
 }
