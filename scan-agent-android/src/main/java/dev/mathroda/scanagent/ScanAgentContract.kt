@@ -9,14 +9,14 @@ import androidx.activity.result.contract.ActivityResultContract
 import dev.mathroda.scanagent.models.BarcodeScannerInput
 import dev.mathroda.scanagent.models.BarcodeScannerResult
 
-class BarcodeScannerContract : ActivityResultContract<BarcodeScannerInput, BarcodeScannerResult>() {
+class ScanAgentContract : ActivityResultContract<BarcodeScannerInput, BarcodeScannerResult>() {
 
     companion object {
-        const val EXTRA_SCAN_TYPE = "com.abellgroup.custom_barcode_scanner.SCAN_TYPE"
-        const val EXTRA_ENABLE_SOUND = "com.abellgroup.custom_barcode_scanner.ENABLE_SOUND"
+        const val EXTRA_SCAN_TYPE = "dev.mathroda.scanagent.SCAN_TYPE"
+        const val EXTRA_ENABLE_SOUND = "dev.mathroda.scanagent.ENABLE_SOUND"
 
-        const val EXTRA_ENABLE_HAPTIC = "com.abellgroup.custom_barcode_scanner.ENABLE_HAPTIC"
-        const val EXTRA_RESULT = "com.abellgroup.custom_barcode_scanner.RESULT"
+        const val EXTRA_ENABLE_HAPTIC = "dev.mathroda.scanagent.ENABLE_HAPTIC"
+        const val EXTRA_RESULT = "dev.mathroda.scanagent.RESULT"
         const val RESULT_ERROR = 2
     }
 
@@ -37,9 +37,7 @@ class BarcodeScannerContract : ActivityResultContract<BarcodeScannerInput, Barco
                         errorType = BarcodeScannerResult.Error.ErrorType.UNKNOWN
                     )
             }
-            Activity.RESULT_CANCELED -> {
-                BarcodeScannerResult.Cancelled
-            }
+            Activity.RESULT_CANCELED -> BarcodeScannerResult.Cancelled
             RESULT_ERROR -> {
                 intent?.parcelable<BarcodeScannerResult.Error>(EXTRA_RESULT)
                     ?: BarcodeScannerResult.Error(

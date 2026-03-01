@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
  * @param cameraInfo Camera info for current zoom state
  * @param cameraControl Camera control for setting zoom ratio
  */
-fun Modifier.zoomGesture(
+internal fun Modifier.zoomGesture(
     cameraInfo: CameraInfo?,
     cameraControl: CameraControl?,
     onZoomChanged: (Float) -> Unit = {}
@@ -39,7 +39,7 @@ fun Modifier.zoomGesture(
  * @param previewWidth Width of preview view
  * @param previewHeight Height of preview view
  */
-fun Modifier.tapToFocusGesture(
+internal fun Modifier.tapToFocusGesture(
     cameraControl: CameraControl?,
     previewWidth: Float,
     previewHeight: Float

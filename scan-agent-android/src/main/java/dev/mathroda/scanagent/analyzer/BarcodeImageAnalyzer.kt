@@ -15,7 +15,7 @@ import java.util.concurrent.Executor
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
-class BarcodeImageAnalyzer(
+internal class BarcodeImageAnalyzer(
     private val scanner: BarcodeScanner,
     private val callbackExecutor: Executor,
     private val onBarcodeDetected: (barcode: Barcode, detectedTimestampNanos: Long) -> Unit,

@@ -2,7 +2,7 @@ package dev.mathroda.scanagent.config
 
 import android.util.Size
 
-data class ScannerProfile(
+internal data class ScannerProfile(
     val barcodeFormats: IntArray,
     val initialAnalysisResolution: Size,
     val fallbackAnalysisResolution: Size,

@@ -12,7 +12,7 @@ import dev.mathroda.scanagent.models.BarcodeScannerResult
 import dev.mathroda.scanagent.ui.BarcodeScannerScreen
 import dev.mathroda.scanagent.ui.theme.BarcodeScannerTheme
 
-class BarcodeScannerActivity : ComponentActivity() {
+internal class BarcodeScannerActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,7 +20,7 @@ class BarcodeScannerActivity : ComponentActivity() {
         // Extract input from Intent
         val scanType = try {
             BarcodeScanType.valueOf(
-                intent.getStringExtra(BarcodeScannerContract.EXTRA_SCAN_TYPE)
+                intent.getStringExtra(ScanAgentContract.EXTRA_SCAN_TYPE)
                     ?: BarcodeScanType.BARCODE.name
             )
         } catch (e: IllegalArgumentException) {
@@ -28,12 +28,12 @@ class BarcodeScannerActivity : ComponentActivity() {
         }
 
         val enableSound = intent.getBooleanExtra(
-            BarcodeScannerContract.EXTRA_ENABLE_SOUND,
+            ScanAgentContract.EXTRA_ENABLE_SOUND,
             true
         )
 
         val enableHaptic = intent.getBooleanExtra(
-            BarcodeScannerContract.EXTRA_ENABLE_HAPTIC,
+            ScanAgentContract.EXTRA_ENABLE_HAPTIC,
             true
         )
 
@@ -66,7 +66,7 @@ class BarcodeScannerActivity : ComponentActivity() {
     private fun handleScanResult(rawValue: String, format: Int) {
         val scanType = try {
             BarcodeScanType.valueOf(
-                intent.getStringExtra(BarcodeScannerContract.EXTRA_SCAN_TYPE)
+                intent.getStringExtra(ScanAgentContract.EXTRA_SCAN_TYPE)
                     ?: BarcodeScanType.BARCODE.name
             )
         } catch (e: IllegalArgumentException) {
@@ -80,7 +80,7 @@ class BarcodeScannerActivity : ComponentActivity() {
         )
 
         val resultIntent = Intent().apply {
-            putExtra(BarcodeScannerContract.EXTRA_RESULT, result)
+            putExtra(ScanAgentContract.EXTRA_RESULT, result)
         }
 
         setResult(RESULT_OK, resultIntent)
@@ -98,9 +98,9 @@ class BarcodeScannerActivity : ComponentActivity() {
             errorType = errorType
         )
         val resultIntent = Intent().apply {
-            putExtra(BarcodeScannerContract.EXTRA_RESULT, error)
+            putExtra(ScanAgentContract.EXTRA_RESULT, error)
         }
-        setResult(BarcodeScannerContract.RESULT_ERROR, resultIntent)
+        setResult(ScanAgentContract.RESULT_ERROR, resultIntent)
         finish()
     }
 }

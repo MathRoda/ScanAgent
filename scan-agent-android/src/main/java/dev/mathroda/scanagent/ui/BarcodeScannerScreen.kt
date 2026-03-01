@@ -70,7 +70,7 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.Executors
 
 @Composable
-fun BarcodeScannerScreen(
+internal fun BarcodeScannerScreen(
     scanType: BarcodeScanType,
     enableSound: Boolean,
     enableHaptic: Boolean,

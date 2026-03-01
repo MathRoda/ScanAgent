@@ -77,7 +77,7 @@ import kotlin.math.roundToInt
  * Flash button with press & hold functionality.
  */
 @Composable
-fun FlashButton(
+internal fun FlashButton(
     modifier: Modifier = Modifier,
     isFlashOn: Boolean,
     buttonSize: Dp = 64.dp,
@@ -116,7 +116,7 @@ fun FlashButton(
 }
 
 @Composable
-fun CloseButton(
+internal fun CloseButton(
     modifier: Modifier = Modifier,
     buttonSize: Dp = 48.dp,
     onClick: () -> Unit
@@ -140,7 +140,7 @@ fun CloseButton(
  * Toggle flash button at top-right corner.
  */
 @Composable
-fun ToggleFlashButton(
+internal fun ToggleFlashButton(
     modifier: Modifier = Modifier,
     buttonSize: Dp = 48.dp,
     isFlashOn: Boolean,
@@ -165,7 +165,7 @@ fun ToggleFlashButton(
  * Toggle layout button to switch between square and rectangle viewfinder.
  */
 @Composable
-fun ToggleLayoutButton(
+internal fun ToggleLayoutButton(
     modifier: Modifier = Modifier,
     buttonSize: Dp = 48.dp,
     isSquareLayout: Boolean,
@@ -190,7 +190,7 @@ fun ToggleLayoutButton(
  * Progressive zoom controls with discrete presets and long-press precision slider.
  */
 @Composable
-fun ZoomControls(
+internal fun ZoomControls(
     modifier: Modifier = Modifier,
     currentZoomLevel: Float,
     minZoomRatio: Float,
@@ -455,7 +455,7 @@ fun ZoomControls(
 }
 
 @Composable
-private fun ExpandedZoomSlider(
+internal fun ExpandedZoomSlider(
     modifier: Modifier,
     currentZoomLevel: Float,
     rangeStart: Float,
@@ -757,7 +757,7 @@ private fun formatZoom(zoom: Float): String {
  * @param isHighlighted Whether to show highlighted state (e.g., on successful scan)
  */
 @Composable
-fun ScannerOverlay(
+internal fun ScannerOverlay(
     modifier: Modifier = Modifier,
     viewfinderWidth: Dp = 256.dp,
     viewfinderHeight: Dp = 256.dp,
@@ -825,7 +825,7 @@ fun ScannerOverlay(
 }
 
 @Composable
-fun rememberBeepPlayer(context: Context): MediaPlayer {
+internal fun rememberBeepPlayer(context: Context): MediaPlayer {
     val player = remember {
         MediaPlayer.create(context, R.raw.beep_sound)
     }

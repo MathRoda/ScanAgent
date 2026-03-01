@@ -4,7 +4,7 @@ import android.util.Log
 import dev.mathroda.scanagent.BuildConfig
 import java.util.Locale
 
-object BarcodePerfLogger {
+internal object BarcodePerfLogger {
     private const val TAG = "BarcodePref"
 
     fun logDuration(

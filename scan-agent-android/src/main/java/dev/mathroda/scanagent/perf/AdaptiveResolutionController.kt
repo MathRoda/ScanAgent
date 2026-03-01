@@ -1,6 +1,6 @@
 package dev.mathroda.scanagent.perf
 
-class AdaptiveResolutionController(
+internal class AdaptiveResolutionController(
     private val fallbackTimeoutMs: Long,
 ) {
     private var escalated = false

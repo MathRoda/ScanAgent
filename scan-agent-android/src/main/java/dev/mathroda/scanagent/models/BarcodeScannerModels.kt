@@ -34,7 +34,6 @@ sealed class BarcodeScannerResult : Parcelable {
         val errorType: ErrorType
     ) : BarcodeScannerResult() {
         enum class ErrorType {
-            VALIDATION_FAILED,
             CAMERA_ERROR,
             PERMISSION_DENIED,
             UNKNOWN

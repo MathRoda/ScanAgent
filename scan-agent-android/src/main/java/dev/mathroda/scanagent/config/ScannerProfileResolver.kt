@@ -4,7 +4,7 @@ import android.util.Size
 import dev.mathroda.scanagent.models.BarcodeScanType
 import com.google.mlkit.vision.barcode.common.Barcode
 
-object ScannerProfileResolver {
+internal object ScannerProfileResolver {
 
     private val linearFormats = intArrayOf(
         Barcode.FORMAT_CODE_128,

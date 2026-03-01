@@ -21,7 +21,7 @@ private val DarkColorScheme = darkColorScheme(
  * Uses black background and white controls for optimal viewing.
  */
 @Composable
-fun BarcodeScannerTheme(
+internal fun BarcodeScannerTheme(
     darkTheme: Boolean = true, // Always use dark theme for camera
     content: @Composable () -> Unit
 ) {

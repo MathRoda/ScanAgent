@@ -54,7 +54,7 @@ fun ScannerSampleScreen(modifier: Modifier = Modifier) {
     var pendingScanInput by remember { mutableStateOf<BarcodeScannerInput?>(null) }
     var lastScanInput by remember { mutableStateOf<BarcodeScannerInput?>(null) }
 
-    val scannerLauncher = rememberLauncherForActivityResult(BarcodeScannerContract()) { result ->
+    val scannerLauncher = rememberLauncherForActivityResult(ScanAgentContract()) { result ->
         if (result is BarcodeScannerResult.Error &&
             result.errorType == BarcodeScannerResult.Error.ErrorType.PERMISSION_DENIED
         ) {
