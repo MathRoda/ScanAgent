@@ -9,12 +9,27 @@ import androidx.activity.result.contract.ActivityResultContract
 import dev.mathroda.scanagent.models.BarcodeScannerInput
 import dev.mathroda.scanagent.models.BarcodeScannerResult
 
+/**
+ * An [ActivityResultContract] that launches the ScanAgent barcode/QR scanner and
+ * returns a [BarcodeScannerResult].
+ *
+ * Usage with Jetpack Compose:
+ * ```
+ * val scannerLauncher = rememberLauncherForActivityResult(ScanAgentContract()) { result ->
+ *     when (result) {
+ *         is BarcodeScannerResult.Success -> { /* handle result.rawValue */ }
+ *         is BarcodeScannerResult.Cancelled -> { /* user cancelled */ }
+ *         is BarcodeScannerResult.Error -> { /* handle result.message */ }
+ *     }
+ * }
+ * scannerLauncher.launch(BarcodeScannerInput())
+ * ```
+ */
 class ScanAgentContract : ActivityResultContract<BarcodeScannerInput, BarcodeScannerResult>() {
 
-    companion object {
+    internal companion object {
         const val EXTRA_SCAN_TYPE = "dev.mathroda.scanagent.SCAN_TYPE"
         const val EXTRA_ENABLE_SOUND = "dev.mathroda.scanagent.ENABLE_SOUND"
-
         const val EXTRA_ENABLE_HAPTIC = "dev.mathroda.scanagent.ENABLE_HAPTIC"
         const val EXTRA_RESULT = "dev.mathroda.scanagent.RESULT"
         const val RESULT_ERROR = 2

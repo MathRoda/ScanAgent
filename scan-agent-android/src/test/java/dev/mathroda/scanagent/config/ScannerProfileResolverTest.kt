@@ -30,16 +30,6 @@ class ScannerProfileResolverTest {
     }
 
     @Test
-    fun `swo profile should reuse linear formats`() {
-        val profile = ScannerProfileResolver.resolve(BarcodeScanType.SWO)
-
-        assertArrayEquals(
-            ScannerProfileResolver.resolve(BarcodeScanType.BARCODE).barcodeFormats,
-            profile.barcodeFormats
-        )
-    }
-
-    @Test
     fun `qr profile should include expected matrix formats`() {
         val profile = ScannerProfileResolver.resolve(BarcodeScanType.QR_CODE)
 

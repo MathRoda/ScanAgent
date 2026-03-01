@@ -15,6 +15,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertSame
 import org.junit.Test
 import java.util.concurrent.Executor
+import java.util.concurrent.atomic.AtomicBoolean
 
 class BarcodeImageAnalyzerTest {
 
@@ -99,6 +100,6 @@ class BarcodeImageAnalyzerTest {
     ) {
         val field = BarcodeImageAnalyzer::class.java.getDeclaredField("isProcessing")
         field.isAccessible = true
-        field.setBoolean(analyzer, value)
+        (field.get(analyzer) as AtomicBoolean).set(value)
     }
 }

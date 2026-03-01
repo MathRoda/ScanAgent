@@ -3,7 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
     id("kotlin-parcelize")
+    `maven-publish`
 }
+
+val sdkVersion: String = libs.versions.scanagent.get()
 
 kotlin {
     jvmToolchain(11)
@@ -18,6 +21,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
+
+        buildConfigField("String", "SDK_VERSION", "\"$sdkVersion\"")
     }
 
     buildTypes {
@@ -44,8 +49,8 @@ dependencies {
     implementation(libs.androidx.core.ktx)
 
     // Activity
-    implementation("androidx.activity:activity-ktx:1.9.3")
-    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.activity.compose)
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
@@ -59,9 +64,48 @@ dependencies {
     implementation(libs.bundles.camerax)
 
     // MLKit
-    implementation("com.google.mlkit:barcode-scanning:17.3.0")
+    implementation(libs.google.mlkit.barcode)
 
     // Testing
     testImplementation(libs.junit)
     testImplementation(libs.io.mockk)
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+
+                groupId = "dev.mathroda"
+                artifactId = "scan-agent"
+                version = sdkVersion
+
+                pom {
+                    name.set("ScanAgent")
+                    description.set("A barcode and QR code scanner SDK for Android, built on CameraX and ML Kit with Jetpack Compose UI.")
+                    url.set("https://github.com/mathroda/ScanAgent")
+
+                    licenses {
+                        license {
+                            name.set("The Apache License, Version 2.0")
+                            url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                        }
+                    }
+                    developers {
+                        developer {
+                            id.set("mathroda")
+                            name.set("MathRoda")
+                            url.set("https://github.com/mathroda")
+                        }
+                    }
+                    scm {
+                        connection.set("scm:git:git://github.com/mathroda/ScanAgent.git")
+                        developerConnection.set("scm:git:ssh://github.com/mathroda/ScanAgent.git")
+                        url.set("https://github.com/mathroda/ScanAgent")
+                    }
+                }
+            }
+        }
+    }
 }
